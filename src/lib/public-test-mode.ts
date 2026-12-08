@@ -1,8 +1,7 @@
 export const PUBLIC_TEST_USER_ID = "00000000-0000-4000-8000-000000000001";
 export const PUBLIC_TEST_EMAIL = "guest@familycare.test";
 
-// 임시 테스트 기본값: on
-// 배포에서 끄려면 PUBLIC_TEST_MODE=off 설정
+// 운영과 개발 모두 명시한 경우에만 공개 데모를 사용합니다.
 export function isPublicTestMode(): boolean {
-  return process.env.PUBLIC_TEST_MODE !== "off";
+  return process.env.PUBLIC_TEST_MODE === "on";
 }

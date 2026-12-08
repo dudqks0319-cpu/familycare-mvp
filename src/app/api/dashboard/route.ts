@@ -10,24 +10,15 @@ import {
 } from "@/lib/public-test-mode";
 import { isSupabaseConfigured } from "@/lib/supabase-rest";
 
-function getErrorMessage(error: unknown): string {
-  if (error instanceof Error) {
-    return error.message;
-  }
-
-  return "대시보드 데이터를 불러오지 못했습니다.";
-}
+const noStore = { "Cache-Control": "no-store" };
 
 export async function GET() {
-  const session = await getAuthSessionFromCookie();
-  const useMockMode = isPublicTestMode() || !isSupabaseConfigured() || !session;
-
-  if (useMockMode) {
+  if (isPublicTestMode()) {
     return NextResponse.json(
       {
         mode: "public-test",
-        userId: session?.userId || PUBLIC_TEST_USER_ID,
-        email: session?.email || PUBLIC_TEST_EMAIL,
+        userId: PUBLIC_TEST_USER_ID,
+        email: PUBLIC_TEST_EMAIL,
         generatedAt: new Date().toISOString(),
         dashboard: getMockDashboardData(),
       },
@@ -39,7 +30,15 @@ export async function GET() {
     );
   }
 
+  if (!isSupabaseConfigured()) {
+    return NextResponse.json({ error: "서비스 설정이 완료되지 않았습니다." }, { status: 503, headers: noStore });
+  }
+
   try {
+    const session = await getAuthSessionFromCookie();
+    if (!session) {
+      return NextResponse.json({ error: "로그인이 필요합니다." }, { status: 401, headers: noStore });
+    }
     const dashboardData = await getDashboardData(session);
 
     return NextResponse.json(
@@ -56,14 +55,16 @@ export async function GET() {
         },
       },
     );
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       {
-        error: getErrorMessage(error),
+        error: "대시보드 데이터를 불러오지 못했습니다.",
       },
       {
         status: 500,
+        headers: noStore,
       },
     );
   }
 }
+

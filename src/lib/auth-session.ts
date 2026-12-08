@@ -153,10 +153,8 @@ export function parseAuthSession(raw: string | undefined): AuthSession | null {
     return null;
   }
 
-  const plainSession = parseSessionJson(raw);
-
-  if (plainSession) {
-    return plainSession;
+  if (!SESSION_ENCRYPTION_KEY) {
+    return process.env.NODE_ENV === "production" ? null : parseSessionJson(raw);
   }
 
   const decrypted = decryptText(raw);
@@ -218,3 +216,4 @@ export async function requireAuthSession(): Promise<AuthSession> {
 
   return session;
 }
+

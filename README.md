@@ -53,13 +53,13 @@ NEXT_PUBLIC_SUPABASE_URL=https://<project-ref>.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=<anon-key>
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
 SESSION_ENCRYPTION_KEY=<32자 이상 랜덤 문자열>
-# 임시 공개 테스트 모드 (기본 on, 잠글 때 off)
-PUBLIC_TEST_MODE=on
+# 공개 데모는 기본 비활성화. 픽스처용 환경에서만 명시적으로 켜세요.
+# PUBLIC_TEST_MODE=on
 ```
 
 `NEXT_PUBLIC_SITE_URL`은 OAuth callback URL 생성에 사용됩니다.
 `SESSION_ENCRYPTION_KEY`는 인증 세션 쿠키 암호화에 사용됩니다.
-`PUBLIC_TEST_MODE`가 on이면 로그인 없이 전체 테스트가 가능합니다.
+`PUBLIC_TEST_MODE`가 on이면 인증 없이 픽스처 대시보드를 확인할 수 있습니다.
 
 ## API 키/시크릿 설정 가이드
 
